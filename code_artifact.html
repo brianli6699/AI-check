@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國科會計畫書用字光譜｜生僻・華麗・空洞與雷達圖健檢</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --paper-card: #FFFFFF;
+      --paper-tint: #EFEAE0;
+      --ink: #1A1918;
+      --ink-soft: #4A4640;
+      --muted: #787268;
+      --rule: #D6CFC3;
+      --rule-strong: #1A1918;
+      --warm-mark: #9A4A3A;
+      --warm-bg: #F7ECE9;
+      --cool-mark: #2A5741;
+      --cool-bg: #EAF2ED;
+      --link: #2C4A6E;
+      --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0.65rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: baseline; gap: 0.7rem; font-size: 0.88rem; }
+    .brand-title { font-family: var(--serif); font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+    .brand-sub { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--paper-tint); }
+    .btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .folio { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); min-width: 4.4rem; text-align: center; }
+
+    .nav-strip {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 0.38rem 1.4rem;
+      display: flex;
+      gap: 0.3rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-pill {
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-family: var(--sans);
+      padding: 0.24rem 0.5rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.current { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+    .deck { max-width: 1120px; margin: 0 auto; padding: 1.8rem 1.4rem 3.5rem; }
+    .slide {
+      display: none;
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      padding: 2.6rem 3rem 2.2rem;
+      min-height: 600px;
+      position: relative;
+    }
+    .slide.active { display: block; }
+    body.scroll-mode .slide { display: block; margin-bottom: 1.75rem; min-height: auto; }
+
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.9rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 0.4rem;
+    }
+    .lead { font-size: 0.94rem; color: var(--ink-soft); margin-bottom: 1.45rem; max-width: 70ch; }
+
+    .cover-wrap { display: flex; flex-direction: column; justify-content: space-between; min-height: 470px; }
+    .cover-kicker { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--warm-mark); margin-bottom: 1rem; }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.25rem;
+      margin-top: 2rem;
+    }
+    .cover-stat-num { font-family: var(--serif); font-size: 1.22rem; font-weight: 700; color: var(--ink); }
+    .cover-stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Three-Axis Spectrum + Radar Layout */
+    .spectrum-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.8rem;
+      align-items: start;
+    }
+    .axis-card {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+    .axis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.35rem;
+    }
+    .axis-title { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+    .axis-tag { font-family: var(--mono); font-size: 0.72rem; color: var(--warm-mark); }
+    .axis-desc { font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 0.55rem; }
+    .axis-bar-track {
+      height: 7px;
+      background: linear-gradient(90deg, var(--cool-mark) 0%, #B8B1A5 50%, var(--warm-mark) 100%);
+      border-radius: 3px;
+      position: relative;
+      margin: 0.4rem 0 0.25rem;
+    }
+    .axis-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .radar-panel {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .radar-controls {
+      display: flex;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .radar-legend {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 0.45rem;
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; vertical-align: middle; }
+    .dot.warm { background: var(--warm-mark); }
+    .dot.cool { background: var(--cool-mark); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: stretch; }
+    .editorial-box {
+      border-top: 2px solid var(--ink);
+      background: var(--paper);
+      padding: 1.3rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .editorial-box.cool-top { border-top-color: var(--cool-mark); }
+    .editorial-box.warm-top { border-top-color: var(--warm-mark); }
+    .box-kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); }
+    .box-title { font-family: var(--serif); font-size: 1.14rem; font-weight: 700; color: var(--ink); }
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.89rem; color: var(--ink-soft); }
+    .clean-list li { padding-left: 1rem; position: relative; }
+    .clean-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+
+    /* Master Tables */
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+    .filter-group { display: flex; gap: 0.32rem; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      padding: 0.24rem 0.58rem;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .search-input {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.8rem;
+      padding: 0.28rem 0.6rem;
+      width: 210px;
+      border-radius: 2px;
+      font-family: var(--sans);
+    }
+    .search-input:focus { outline: none; border-color: var(--ink); background: #fff; }
+
+    .table-wrap { max-height: 400px; overflow-y: auto; border: 1px solid var(--rule); }
+    body.scroll-mode .table-wrap { max-height: none; }
+    table.word-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.word-table th {
+      position: sticky;
+      top: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.56rem 0.72rem;
+      font-size: 0.78rem;
+    }
+    table.word-table td { padding: 0.52rem 0.72rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    table.word-table tr:nth-child(even) td { background: var(--paper); }
+    .col-cat { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); white-space: nowrap; width: 12%; }
+    .col-ai { color: var(--warm-mark); font-weight: 600; width: 29%; }
+    .col-hu { color: var(--cool-mark); font-weight: 600; width: 31%; }
+    .col-ex { color: var(--ink-soft); font-size: 0.79rem; width: 28%; }
+
+    /* Paragraph Comparison */
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: 0.5rem; }
+    .para-pane { border-top: 2px solid var(--rule-strong); padding-top: 0.9rem; }
+    .para-pane.ai-pane { border-top-color: var(--warm-mark); }
+    .para-pane.hu-pane { border-top-color: var(--cool-mark); background: var(--paper); padding: 0.9rem 1.25rem 1.2rem; }
+    .pane-label {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-pane .pane-label { color: var(--warm-mark); }
+    .hu-pane .pane-label { color: var(--cool-mark); }
+
+    .para-text { font-size: 1.02rem; line-height: 1.92; color: var(--ink); text-align: justify; }
+    .para-text.en { font-family: Georgia, "Times New Roman", serif; font-size: 1.03rem; line-height: 1.82; text-align: left; }
+
+    .hl-ai {
+      background: var(--warm-bg);
+      color: var(--warm-mark);
+      font-weight: 600;
+      padding: 0.04em 0.18em;
+      border-bottom: 1.5px solid var(--warm-mark);
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    .hl-hu {
+      background: var(--cool-bg);
+      color: var(--cool-mark);
+      font-weight: 600;
+      padding: 0.04em 0.18em;
+      border-bottom: 1.5px solid var(--cool-mark);
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    body.hide-marks .hl-ai,
+    body.hide-marks .hl-hu {
+      background: transparent;
+      color: var(--ink);
+      font-weight: 400;
+      padding: 0;
+      border-bottom-color: transparent;
+    }
+
+    .takeaway-bar {
+      margin-top: 1.45rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .takeaway-tag { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* Interactive Prompt Builder */
+    .builder-bar {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .builder-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; font-size: 0.82rem; }
+    .builder-lbl { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-transform: uppercase; margin-right: 0.2rem; }
+    .prompt-card {
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+    }
+    .prompt-pre {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .sources-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.8rem; margin-top: 0.8rem; }
+    .sources-list li { border-bottom: 1px solid var(--rule); padding-bottom: 0.55rem; font-size: 0.84rem; }
+    .sources-list a { color: var(--link); text-decoration: none; font-weight: 600; }
+    .sources-list a:hover { text-decoration: underline; }
+    .source-desc { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 0.12rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.8rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 840px) {
+      .slide { padding: 1.6rem 1.15rem; }
+      .two-col, .compare-grid, .cover-grid, .sources-list, .spectrum-grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">國科會計畫書用字光譜</span>
+      <span class="brand-sub">生僻 · 華麗 · 空洞</span>
+    </div>
+    <div class="controls">
+      <button id="btn-marks" class="btn active" type="button">隱藏用字標示</button>
+      <button id="btn-mode" class="btn" type="button">全部展開檢視</button>
+      <button id="btn-prev" class="btn" type="button">← 上一頁</button>
+      <span id="folio" class="folio">01 / 18</span>
+      <button id="btn-next" class="btn" type="button">下一頁 →</button>
+    </div>
+  </header>
+
+  <nav id="nav-strip" class="nav-strip" aria-label="簡報目錄"></nav>
+
+  <main class="deck" id="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-label="01 封面">
+      <div class="slide-meta">
+        <span>NSTC GRANT WORDING CALIBRATION</span>
+        <span>01 / 18</span>
+      </div>
+      <div class="cover-wrap">
+        <div>
+          <div class="cover-kicker">SPECTRUM EDITION · NOT A 100-POINT EXAM</div>
+          <h1>國科會計畫書用字光譜：<br />在華麗與保守之間取得平衡</h1>
+          <p class="lead">
+            AI 感不等於錯誤，太枯燥也未必動人。透過「生僻、華麗、空洞」三軸光譜，協助你衡量計畫書語氣，找到最適合自己的學術平衡點。
+          </p>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.25rem;">
+            <div class="axis-card" style="margin-bottom:0;">
+              <div class="axis-head"><span class="axis-title">1. 生僻</span><span class="axis-tag">UNFAMILIAR</span></div>
+              <div class="axis-bar-track"></div>
+              <div class="axis-ends"><span>本領域日常用字</span><span>陌生詞／譯詞</span></div>
+            </div>
+            <div class="axis-card" style="margin-bottom:0;">
+              <div class="axis-head"><span class="axis-title">2. 華麗</span><span class="axis-tag">ORNATE</span></div>
+              <div class="axis-bar-track"></div>
+              <div class="axis-ends"><span>客觀保守平實</span><span>修辭排比高張</span></div>
+            </div>
+            <div class="axis-card" style="margin-bottom:0;">
+              <div class="axis-head"><span class="axis-title">3. 空洞</span><span class="axis-tag">HOLLOW</span></div>
+              <div class="axis-bar-track"></div>
+              <div class="axis-ends"><span>句句有具體資訊</span><span>套話鋪墊偏多</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-grid" style="grid-template-columns:1fr 1fr;">
+          <div>
+            <div class="cover-stat-num">中英 88 組用字大列表</div>
+            <div class="cover-stat-lbl">列出高頻 LLM 詞、保守選項與保留語境</div>
+          </div>
+          <div>
+            <div class="cover-stat-num">12 組整段對比 ＋ 審查包</div>
+            <div class="cover-stat-lbl">可選是否產出追蹤修訂版（Tracked Version）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: TWO MODES -->
+    <section class="slide" data-label="02 兩種用法">
+      <div class="slide-meta">
+        <span>WORKFLOW · TWO MODES</span>
+        <span>02 / 18</span>
+      </div>
+      <h2>寫計畫書的兩種使用方式</h2>
+      <p class="lead">寫作中求精簡、完稿後求完整；兩階段分開執行，負擔最小。</p>
+      <div class="two-col">
+        <div class="editorial-box cool-top">
+          <span class="box-kicker">MODE 01 · 寫作中（給人看）</span>
+          <div class="box-title">低字量光譜速查，不打斷思路</div>
+          <ul class="clean-list">
+            <li>與 AI 討論時，只留意「生僻、華麗、空洞」三個方向。</li>
+            <li>覺得某個字（如「賦能」）本來就符合你的領域或風格，直接保留。</li>
+            <li>搭配工具：Excel「模式 1」。</li>
+          </ul>
+        </div>
+        <div class="editorial-box warm-top">
+          <span class="box-kicker">MODE 02 · 完稿後（給 AI 查）</span>
+          <div class="box-title">上傳規則壓縮包，跑出報告書</div>
+          <ul class="clean-list">
+            <li>將 <code>nstc_ai_audit_kit.zip</code> 全部檔案與計畫書一起丟給 AI。</li>
+            <li>可自由選擇：<strong>只出報告書</strong>（光譜＋雷達圖＋對照表），或<strong>同步產出追蹤修訂版（Tracked Version）</strong>。</li>
+            <li>AI 只提建議、不編造數據，最後決定權仍在作者。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ZH MASTER WORD LIST -->
+    <section class="slide" data-label="03 中文大列表">
+      <div class="slide-meta">
+        <span>CHINESE WORDING SPECTRUM · 56 PAIRS</span>
+        <span>03 / 18</span>
+      </div>
+      <h2>中文大列表：AI 常用字 vs. 較保守學術用字</h2>
+      <p class="lead">提供客觀衡量依據，並非禁用清單；可依三軸類別篩選或搜尋。</p>
+      <div class="filter-bar">
+        <div class="filter-group" id="zh-filters"></div>
+        <input id="zh-search" class="search-input" type="text" placeholder="搜尋中文詞彙（如：賦能、質量）…" />
+      </div>
+      <div class="table-wrap">
+        <table class="word-table">
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>高頻 LLM 慣用語</th>
+              <th>較保守學術選項</th>
+              <th>語境衡量（視風格與領域）</th>
+            </tr>
+          </thead>
+          <tbody id="zh-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: EN MASTER WORD LIST -->
+    <section class="slide" data-label="04 英文大列表">
+      <div class="slide-meta">
+        <span>ENGLISH WORDING SPECTRUM · 32 PAIRS</span>
+        <span>04 / 18</span>
+      </div>
+      <h2>英文大列表：AI Common Words vs. Conservative Options</h2>
+      <p class="lead">Merges academic-writing-principles with LLM frequency catalogs. Adjust selectively to fit your voice.</p>
+      <div class="filter-bar">
+        <div class="filter-group" id="en-filters"></div>
+        <input id="en-search" class="search-input" type="text" placeholder="Search English word (e.g., yield, robust)..." />
+      </div>
+      <div class="table-wrap">
+        <table class="word-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>High-Frequency LLM Wording</th>
+              <th>Conservative Academic Options</th>
+              <th>Context &amp; Style Judgment</th>
+            </tr>
+          </thead>
+          <tbody id="en-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ZH 1 -->
+    <section class="slide" data-label="05 中文對比 1">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 01 / 06</span><span>05 / 18</span></div>
+      <h2>中文對比 1：開場鋪陳與流行詞密度</h2>
+      <p class="lead">原意完全相同；收斂連續出現的華麗與空洞詞後，實證主題立刻浮現。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 華麗／空洞傾向</span><span>標示＝可衡量處</span></div>
+          <p class="para-text">
+            <span class="hl-ai">隨著高齡化與大數據時代的快速發展</span>，慢性腎臟病管理已成為<span class="hl-ai">備受矚目的臨床痛點</span>。本研究將透過<span class="hl-ai">多維度健保數據賦能</span>，<span class="hl-ai">打造</span>精準預測的<span class="hl-ai">閉環架構</span>，為高齡照護<span class="hl-ai">開創新典範</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 較保守學術口吻</span><span>標示＝微調處</span></div>
+          <p class="para-text">
+            <span class="hl-hu">高齡第二型糖尿病患的慢性腎臟病進展預測</span>，目前仍<span class="hl-hu">缺乏臺灣多中心實證模型</span>。本研究將<span class="hl-hu">整合健保申報與跨院檢驗資料</span>，<span class="hl-hu">建立</span>可回饋臨床醫師之<span class="hl-hu">風險評估流程</span>，<span class="hl-hu">供高齡用藥決策參考</span>。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>減少「空洞開場」與「生僻流行詞」在同一段高密度堆疊。</span></div>
+    </section>
+
+    <!-- SLIDE 7: ZH 2 -->
+    <section class="slide" data-label="06 中文對比 2">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 02 / 06</span><span>06 / 18</span></div>
+      <h2>中文對比 2：文獻評述與證據動詞強度</h2>
+      <p class="lead">觀察性研究將「證明、極大地顯著」收斂為對應證據的動詞，較具說服力。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 華麗／過度強調</span><span>標示＝可衡量處</span></div>
+          <p class="para-text">
+            <span class="hl-ai">眾多學者指出〔1-10〕</span>SGLT2i 藥物<span class="hl-ai">扮演著不可或缺的角色</span>，且既有觀察性資料<span class="hl-ai">證明了</span>該藥物<span class="hl-ai">極大地、顯著地降低</span>了腎衰竭風險。然而<span class="hl-ai">現有研究仍存在諸多不足</span>，<span class="hl-ai">填補此空白至關重要</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 證據對齊口吻</span><span>標示＝微調處</span></div>
+          <p class="para-text">
+            <span class="hl-hu">既有三篇觀察性世代研究〔1-3〕指出</span>，使用 SGLT2i <span class="hl-hu">與較低之腎衰竭風險相關</span>，但多數<span class="hl-hu">未納入基準線腎絲球過濾率</span>，高齡族群估計仍有偏差。<span class="hl-hu">截至〔YYYY/MM〕檢索 PubMed</span>，臺灣尚無長期對照驗證。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>把「華麗程度副詞」與「空洞諸多不足」換成具體限制與檢索日期。</span></div>
+    </section>
+
+    <!-- SLIDE 8: ZH 3 -->
+    <section class="slide" data-label="07 中文對比 3">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 03 / 06</span><span>07 / 18</span></div>
+      <h2>中文對比 3：在地慣用詞與單動詞簡化</h2>
+      <p class="lead">調整簡轉繁殘留詞彙與「進行＋動詞」，段落語意零更動，語感更自然。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 生僻／譯詞傾向</span><span>標示＝可衡量處</span></div>
+          <p class="para-text">
+            我們將針對該<span class="hl-ai">數據庫</span><span class="hl-ai">進行深入的分析</span>，<span class="hl-ai">通過優化</span>深度學習<span class="hl-ai">算法與網絡</span>架構，提升<span class="hl-ai">信息</span>檢索的<span class="hl-ai">質量</span>。<span class="hl-ai">此外</span>，此模型<span class="hl-ai">已被廣泛認為</span>能實現<span class="hl-ai">精準高效、安全可靠</span>的臨床<span class="hl-ai">落地水平</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 臺灣學術慣用語</span><span>標示＝微調處</span></div>
+          <p class="para-text">
+            我們將<span class="hl-hu">分析</span>該<span class="hl-hu">資料庫</span>，<span class="hl-hu">透過調整</span>深度學習<span class="hl-hu">演算法與網路</span>架構，提升<span class="hl-hu">資訊</span>檢索<span class="hl-hu">品質</span>。<span class="hl-hu">先前研究顯示</span>此類模型在外部院區具<span class="hl-hu">穩定預測效能</span>，有助於後續<span class="hl-hu">臨床導入評估</span>。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>消除「生僻」的大陸譯詞與冗贅句構，讓本土審查委員閱讀更順暢。</span></div>
+    </section>
+
+    <!-- SLIDE 9: ZH 4 -->
+    <section class="slide" data-label="08 中文對比 4">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 04 / 06</span><span>08 / 18</span></div>
+      <h2>中文對比 4：自然科學專名辨識（切勿機械取代）</h2>
+      <p class="lead">簡化假對照與疊詞，同時正確保留物理「質量、水平」與數學「證明」。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 句型堆疊／誤改專名</span><span>標示＝問題處</span></div>
+          <p class="para-text">
+            <span class="hl-ai">這不僅是</span>物理模擬的技術挑戰——<span class="hl-ai">更是攸關計算效率的關鍵抓手！</span>本研究建置的<span class="hl-ai">基於有限元素的針對粒子品質與水準分量</span>的預測模型，<span class="hl-ai">某種程度上可能或許有助於一定程度的改善</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 直陳並守住專名</span><span>標示＝修正與保留</span></div>
+          <p class="para-text">
+            <span class="hl-hu">提升大規模有限元素模擬的收斂速度</span>，是本研究的主要技術目標。本研究建置粒子<span class="hl-hu">「質量」與「水平」分量</span>之數值模型，<span class="hl-hu">在〔假設條件〕下預期可縮短運算時間</span>（數學收斂性將以定理<span class="hl-hu">「證明」</span>）。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>刪去「華麗假對照」與「空洞疊詞」，並依學科語境保留精確專名。</span></div>
+    </section>
+
+    <!-- SLIDE 10: ZH 5 (NEW) -->
+    <section class="slide" data-label="09 中文對比 5">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 05 / 06</span><span>09 / 18</span></div>
+      <h2>中文對比 5：人文社科田野與理論對話</h2>
+      <p class="lead">人文社科計畫保留詮釋語氣，但把「深遠社會影響」換成具體田野與理論切入點。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 空洞社會影響套話</span><span>標示＝可衡量處</span></div>
+          <p class="para-text">
+            <span class="hl-ai">在當代社會快速變遷的浪潮下</span>，地方創生<span class="hl-ai">無疑承載著文化傳承的時代使命</span>。本研究將<span class="hl-ai">深入剖析</span>農村社區的<span class="hl-ai">多元脈絡</span>，<span class="hl-ai">預期能為永續發展注入嶄新動能並產生深遠啟發</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 具體場域與理論對話</span><span>標示＝微調處</span></div>
+          <p class="para-text">
+            <span class="hl-hu">既有地方治理文獻多聚焦單一產業轉型</span>，較少探討<span class="hl-hu">跨世代行動者在資源分配上的協商機制</span>。本研究選取<span class="hl-hu">〔兩處鄉鎮個案〕</span>進行深度訪談，<span class="hl-hu">檢視社群賦能如何影響政策落實</span>。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>「賦能」在社科社區研究中完全自然可留；重點是拿掉「時代使命、嶄新動能」等空洞套話。</span></div>
+    </section>
+
+    <!-- SLIDE 11: ZH 6 (NEW) -->
+    <section class="slide" data-label="10 中文對比 6">
+      <div class="slide-meta"><span>CHINESE CONTRAST · 06 / 06</span><span>10 / 18</span></div>
+      <h2>中文對比 6：跨院整合型計畫的綜效描述</h2>
+      <p class="lead">把「相輔相成、一加一大於二」換成子計畫間的實際資料介面，讓綜效具體可見。</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · 華麗綜效套話</span><span>標示＝可衡量處</span></div>
+          <p class="para-text">
+            本整合型計畫的三個子計畫<span class="hl-ai">緊密相扣、相輔相成</span>，透過<span class="hl-ai">跨領域強強聯手</span>，<span class="hl-ai">發揮一加一大於二的加乘綜效</span>，共同<span class="hl-ai">為臺灣智慧醫療建構完整藍圖</span>。
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · 具體介面與依賴</span><span>標示＝微調處</span></div>
+          <p class="para-text">
+            子計畫一產出之<span class="hl-hu">標準化跨院影像特徵</span>，將直接作為子計畫二<span class="hl-hu">風險分層模型的輸入</span>，並由子計畫三<span class="hl-hu">於門診場域驗證介面可用性</span>；三者共用同一資料格式以降低整合誤差。
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">三軸對應</span><span>用「輸入／輸出介面」取代「強強聯手、一加一大於二」等空洞形容詞。</span></div>
+    </section>
+
+    <!-- SLIDE 12: EN 1 -->
+    <section class="slide" data-label="11 EN Contrast 1">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 01 / 06</span><span>11 / 18</span></div>
+      <h2>EN Contrast 1: Ornate Lexicon vs. Plain Scientific Verbs</h2>
+      <p class="lead">Same scope—replacing 6 uncommon/ornate LLM words restores a clear academic voice.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · ORNATE / UNCOMMON</span><span>Marked = LLM diction</span></div>
+          <p class="para-text en">
+            <span class="hl-ai">In recent years, with the rapid development of AI</span>, chronic disease prediction <span class="hl-ai">has garnered widespread attention</span>. We <span class="hl-ai">delve into the intricate tapestry</span> of this <span class="hl-ai">evolving landscape</span> to <span class="hl-ai">utilize</span> deep learning and <span class="hl-ai">bolster</span> patient care.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · PLAIN ACTIVE PROSE</span><span>Marked = Plain options</span></div>
+          <p class="para-text en">
+            <span class="hl-hu">Long-term renal decline among older Taiwanese adults with type 2 diabetes remains poorly quantified</span>. We <span class="hl-hu">examine longitudinal EHR records</span> and <span class="hl-hu">apply gradient-boosted trees</span> to <span class="hl-hu">estimate 3-year risk</span> for outpatient care.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Replaces uncommon ("delve, tapestry") and hollow ("rapid development") phrases with concrete verbs.</span></div>
+    </section>
+
+    <!-- SLIDE 13: EN 2 -->
+    <section class="slide" data-label="12 EN Contrast 2">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 02 / 06</span><span>12 / 18</span></div>
+      <h2>EN Contrast 2: Causal Consistency &amp; Skill Rules</h2>
+      <p class="lead">Applies academic-writing-principles: avoid "yet", "yielded", and mixing causal nouns with associational verbs.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · MIXED CLAIMS / HYPE</span><span>Marked = Calibration</span></div>
+          <p class="para-text en">
+            Previous studies examined this issue [1-12], <span class="hl-ai">yet</span> <span class="hl-ai">limited evidence</span> exists. Our pilot cohort <span class="hl-ai">yielded</span> results showing Drug X <span class="hl-ai">was associated with a dramatic reduction</span> in hospitalization, <span class="hl-ai">thereby paving the way for reform</span>.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · CONSISTENT PROSE</span><span>Marked = Revised</span></div>
+          <p class="para-text en">
+            Prior cohorts [1-3] lacked baseline eGFR and excluded adults over 75 years. <span class="hl-hu">In our pilot cohort</span>, Drug X <span class="hl-hu">was associated with lower</span> hospitalization <span class="hl-hu">(HR [PI TO SUPPLY], 95% CI [ ])</span>, <span class="hl-hu">supporting external validation</span>.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Keeps associational wording consistent and removes hollow "-ing" tails.</span></div>
+    </section>
+
+    <!-- SLIDE 14: EN 3 -->
+    <section class="slide" data-label="13 EN Contrast 3">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 03 / 06</span><span>13 / 18</span></div>
+      <h2>EN Contrast 3: Declarative Flow vs. Contrastives</h2>
+      <p class="lead">Trimming stacked em-dashes, "not merely X—it is Y", and "impact" makes the technical logic sharper.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · CONTRASTIVE / DASHES</span><span>Marked = Calibration</span></div>
+          <p class="para-text en">
+            <span class="hl-ai">Moreover</span>, lab calibration is <span class="hl-ai">not merely a technical hurdle—it is a systemic barrier</span>. <span class="hl-ai">Rather than using</span> a single center, we propose an <span class="hl-ai">accurate, scalable, and interpretable</span> model <span class="hl-ai">to impact</span> triage.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · POSITIVE DECLARATIVE</span><span>Marked = Revised</span></div>
+          <p class="para-text en">
+            <span class="hl-hu">Cross-hospital lab unit differences cause calibration drift</span> and lower external sensitivity. We <span class="hl-hu">emulate a multi-center design</span> across three hospital EHR systems <span class="hl-hu">to inform clinical triage</span>.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Cuts ornate binary framing and 3-adjective padding while keeping natural cadence.</span></div>
+    </section>
+
+    <!-- SLIDE 15: EN 4 -->
+    <section class="slide" data-label="14 EN Contrast 4">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 04 / 06</span><span>14 / 18</span></div>
+      <h2>EN Contrast 4: Direct Aims, Single Modals &amp; Exceptions</h2>
+      <p class="lead">Direct declarative aims without "whether", one modal verb per sentence, and preserving technical terms.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · WORDY / OVER-EDITED</span><span>Marked = Issues</span></div>
+          <p class="para-text en">
+            Aim 1 aims <span class="hl-ai">to explore whether</span> biomarker X <span class="hl-ai">might possibly may</span> regulate pathway Y. <span class="hl-ai">Likewise</span>, we <span class="hl-ai">conduct an assessment of</span> this model using a <span class="hl-ai">reliable estimator</span> and <span class="hl-ai">suggest Theorem 1</span>.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · DIRECT &amp; PRESERVED</span><span>Marked = Fixed / Kept</span></div>
+          <p class="para-text en">
+            Aim 1: <span class="hl-hu">To examine</span> the association between biomarker X and pathway Y. We <span class="hl-hu">also assess</span> this model using a <span class="hl-hu">robust estimator on the energy landscape</span>, and we formally <span class="hl-hu">prove Theorem 1</span>.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Avoids stacked modals and preserves domain-exact terms ("robust estimator", "prove").</span></div>
+    </section>
+
+    <!-- SLIDE 16: EN 5 (NEW) -->
+    <section class="slide" data-label="15 EN Contrast 5">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 05 / 06</span><span>15 / 18</span></div>
+      <h2>EN Contrast 5: Engineering Benchmarks vs. Empty Praise</h2>
+      <p class="lead">Swap vague speed/quality adjectives for concrete hardware, baselines, and latency targets.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · HOLLOW PRAISE</span><span>Marked = Calibration</span></div>
+          <p class="para-text en">
+            Our <span class="hl-ai">cutting-edge, seamless</span> vision architecture <span class="hl-ai">achieves superior real-time efficiency</span> and <span class="hl-ai">vastly outperforms</span> existing solutions, <span class="hl-ai">unlocking unprecedented potential</span> for edge deployment.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · CONCRETE BENCHMARKS</span><span>Marked = Revised</span></div>
+          <p class="para-text en">
+            We <span class="hl-hu">benchmark our pruned vision network</span> against <span class="hl-hu">three public baselines on [Dataset]</span>, targeting <span class="hl-hu">inference latency under [15 ms] on Jetson Orin</span> with <span class="hl-hu">ablation tests across each layer</span>.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Turns hollow praise ("seamless, vastly outperforms") into checkable engineering specs.</span></div>
+    </section>
+
+    <!-- SLIDE 17: EN 6 (NEW) -->
+    <section class="slide" data-label="16 EN Contrast 6">
+      <div class="slide-meta"><span>ENGLISH CONTRAST · 06 / 06</span><span>16 / 18</span></div>
+      <h2>EN Contrast 6: Humanities &amp; Social Sciences Framing</h2>
+      <p class="lead">Keep interpretive nuance while removing blog-like idioms and generic "holistic / vital role" phrasing.</p>
+      <div class="compare-grid">
+        <div class="para-pane ai-pane">
+          <div class="pane-label"><span>BEFORE · GENERIC / CASUAL</span><span>Marked = Calibration</span></div>
+          <p class="para-text en">
+            Local archives <span class="hl-ai">play a vital, indispensable role</span> in memory studies. We will <span class="hl-ai">do a deep dive</span> to <span class="hl-ai">unpack</span> a <span class="hl-ai">holistic</span> view of community identity, <span class="hl-ai">offering valuable insights</span> for policy.
+          </p>
+        </div>
+        <div class="para-pane hu-pane">
+          <div class="pane-label"><span>AFTER · DISCIPLINARY PROSE</span><span>Marked = Revised</span></div>
+          <p class="para-text en">
+            Municipal archives <span class="hl-hu">document how local actors negotiated post-war land reform</span>. We <span class="hl-hu">examine [Archive Collection]</span> alongside <span class="hl-hu">oral histories from [two townships]</span> to trace how administrative records shaped community identity.
+          </p>
+        </div>
+      </div>
+      <div class="takeaway-bar"><span class="takeaway-tag">3-Axis Check</span><span>Replaces casual idioms ("deep dive, unpack") and hollow "valuable insights" with archival specificity.</span></div>
+    </section>
+
+    <!-- SLIDE 18: INTERACTIVE MODE 2 PROMPT BUILDER -->
+    <section class="slide" data-label="17 方案與指令複製">
+      <div class="slide-meta">
+        <span>MODE 02 · INTERACTIVE PROMPT BUILDER</span>
+        <span>17 / 18</span>
+      </div>
+      <h2>完稿 AI 審查指令產生器（搭配壓縮檔使用）</h2>
+      <p class="lead">先選語言與是否要 AI 產出「追蹤修訂版（Tracked Version）」，再複製指令連同 <code>nstc_ai_audit_kit.zip</code> 全部檔案貼給 AI。</p>
+
+      <div class="builder-bar">
+        <div class="builder-group">
+          <span class="builder-lbl">語言</span>
+          <button class="chip active opt-lang" data-lang="zh" type="button">中文計畫書</button>
+          <button class="chip opt-lang" data-lang="en" type="button">English Proposal</button>
+        </div>
+        <div class="builder-group">
+          <span class="builder-lbl">修訂方案</span>
+          <button class="chip active opt-track" data-track="report" type="button">方案 A：僅出健檢報告書（不動原稿）</button>
+          <button class="chip opt-track" data-track="tracked" type="button">方案 B：報告書 ＋ 追蹤修訂版（Tracked Version）</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <span id="prompt-badge" class="box-kicker">中文 · 方案 A（光譜 ＋ 雷達圖 ＋ 段落對照表）</span>
+          <button id="btn-copy-dynamic" class="btn active" type="button">複製此方案指令</button>
+        </div>
+        <pre id="dynamic-prompt" class="prompt-pre"></pre>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: SOURCES -->
+    <section class="slide" data-label="18 參考來源">
+      <div class="slide-meta">
+        <span>SKILLS &amp; REFERENCES</span>
+        <span>18 / 18</span>
+      </div>
+      <h2>整合之寫作技能與參考來源</h2>
+      <p class="lead">本講義、Excel 衡量表與 AI 審查壓縮包整合自以下規則與官方指引：</p>
+      <ul class="sources-list">
+        <li>
+          <strong>academic-writing-principles（已打包於 ZIP 內）</strong>
+          <span class="source-desc">主動語態、平實動詞、避免 yet/yield/likewise/impact/堆疊情態動詞與因果一致</span>
+        </li>
+        <li>
+          <a href="https://github.com/AIScientists-Dev/academic-humanizer" target="_blank" rel="noopener noreferrer">AIScientists-Dev / academic-humanizer</a>
+          <span class="source-desc">學術與計畫書語氣校準、證據動詞對齊與零編造規範</span>
+        </li>
+        <li>
+          <a href="https://github.com/shyuan/writing-humanizer" target="_blank" rel="noopener noreferrer">shyuan / writing-humanizer</a>
+          <span class="source-desc">臺灣繁體中文高頻 AI 模式統計與簡轉繁參考</span>
+        </li>
+        <li>
+          <a href="https://github.com/kevintsai1202/humanizer-zh-tw" target="_blank" rel="noopener noreferrer">kevintsai1202 / humanizer-zh-tw</a>
+          <span class="source-desc">層疊「的」、進行＋動詞、被字句與開場套話清單</span>
+        </li>
+        <li>
+          <a href="https://github.com/acchuang/zh-tw-humanizer" target="_blank" rel="noopener noreferrer">acchuang / zh-tw-humanizer</a>
+          <span class="source-desc">183 組臺灣與大陸用語對照與 24 個跨領域專名辨識</span>
+        </li>
+        <li>
+          <a href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader / humanizer</a> &amp;
+          <a href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener noreferrer">hardikpandya / stop-slop</a>
+          <span class="source-desc">英文高頻 LLM 詞彙統計、二元對比、三連排比與節奏參考</span>
+        </li>
+        <li>
+          <a href="https://github.com/matsuikentaro1/humanizer_academic" target="_blank" rel="noopener noreferrer">matsuikentaro1 / humanizer_academic</a>
+          <span class="source-desc">學術引文忠實度、縮寫一致與固定術語保護</span>
+        </li>
+        <li>
+          <a href="https://www.nstc.gov.tw/nstc/attachments/28479380-98c0-456d-9a83-e42b3d283370?" target="_blank" rel="noopener noreferrer">國科會學術倫理案件處理及審議要點（NSTC）</a>
+          <span class="source-desc">零造假與變造原則、引文核實與原始資料保存規範</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ZH_WORDS = [
+      /* 1. 開場與收尾 (9) */
+      ["開場與收尾", "隨著…的快速發展", "直接由研究對象或未解問題起頭", "附確切年份與統計數據的趨勢句可留"],
+      ["開場與收尾", "在當今數位時代／近年來備受矚目", "改為具體的背景變化或時間範圍", "背景首句適度鋪陳可接受，避免堆疊"],
+      ["開場與收尾", "已成為全球關注的焦點", "引用確切盛行率或產業規模數字", "附文獻數據時可保留趨勢描述"],
+      ["開場與收尾", "為人類福祉做出卓越貢獻", "提供臨床指引修訂／政策評估依據", "預期效益可適度點出願景，避免空泛"],
+      ["開場與收尾", "開創新典範／邁向新紀元", "建立可重複驗證之分析或實驗流程", "確有新理論架構可寫具體名稱"],
+      ["開場與收尾", "具有重要戰略意義／深遠影響", "供〔特定下游對象〕評估或決策", "對應國家重點政策時保留法定名稱"],
+      ["開場與收尾", "奠定堅實基礎／注入嶄新動能", "提供後續隨機試驗或驗證之參數基礎", "單純指明後續研究銜接點時可留"],
+      ["開場與收尾", "兼具理論價值與實務意義", "直接列出具體學術產出與應用場域", "摘要字數緊湊時建議直接寫產出"],
+      ["開場與收尾", "培養具備國際視野之頂尖人才", "訓練研究生實作〔具體方法或工具〕", "客觀培育人次統計可保留"],
+
+      /* 2. 生僻與流行詞 (10) */
+      ["生僻與流行詞", "賦能", "提升能力／強化／支援／提供工具", "社工、教育、管理領域或個人慣用可保留"],
+      ["生僻與流行詞", "抓手", "核心機制／關鍵變項／切入點", "偏商業與公文語境，學術常換機制詞"],
+      ["生僻與流行詞", "痛點", "臨床瓶頸／技術限制／未滿足需求", "產學合作或設計思考計畫可適度使用"],
+      ["生僻與流行詞", "落地", "臨床導入／場域驗證／實際應用", "場域實證團隊若慣用可斟酌保留"],
+      ["生僻與流行詞", "閉環", "回饋迴路／自動校正流程", "控制工程「閉迴路」為正式術語，應保留"],
+      ["生僻與流行詞", "生態系（隱喻用法）", "產業結構／跨院協作體系", "生物學、生態學正式術語「生態系」必留"],
+      ["生僻與流行詞", "破局／強強聯手／一加一大於二", "克服現有瓶頸／跨單位資料介面整合", "整合型計畫建議直接寫出子計畫介面"],
+      ["生僻與流行詞", "矩陣（隱喻）／賽道／頂層設計", "多構面指標／研究領域／整體架構", "數學「矩陣（matrix）」為正式專名必留"],
+      ["生僻與流行詞", "打造／深耕／全方位／多維度", "建立／長期投入／整合／多變數", "偶爾強調團隊投入無妨，避免密集連發"],
+      ["生僻與流行詞", "全景剖析／全生命週期智慧化", "分階段分析／自動化監測流程", "精確描述生命週期評估（LCA）時可留"],
+
+      /* 3. 華麗與過度宣稱 (10) */
+      ["華麗與過度宣稱", "證明／證實（用於觀察性研究）", "顯示關聯／估計／支持／傾向於", "數學定理務必保留「證明」；RCT 可較強"],
+      ["華麗與過度宣稱", "徹底解決／根除／完全克服", "緩解／降低誤差／改良現有限制", "計畫目標宜維持可驗證範圍"],
+      ["華麗與過度宣稱", "顛覆／劃時代／獨樹一幟", "改良現有方法／針對本土族群驗證", "若確有重大架構突破，以數據對比呈現"],
+      ["華麗與過度宣稱", "極大地／大幅度／前所未有地", "刪去程度副詞；有數據就寫確切 %", "引用實測倍數（如降低 35%）時可保留"],
+      ["華麗與過度宣稱", "至關重要／不可或缺／無與倫比", "直接說明缺乏該因子造成的具體誤差", "每節偶用一次強調重點可接受"],
+      ["華麗與過度宣稱", "首次提出／填補國內外空白", "截至〔YYYY/MM〕檢索〔庫〕尚未見…", "經檢索確認之本土首例可客觀說明範圍"],
+      ["華麗與過度宣稱", "精準高效、安全可靠、永續發展", "挑 1–2 項對應具體可驗證指標", "隨機對照、雙盲試驗等四字專名應保留"],
+      ["華麗與過度宣稱", "這不僅是…，更是…", "正向直陳核心論點", "偶爾用來強調重點可接受，勿每頁重複"],
+      ["華麗與過度宣稱", "眾多學者指出／現有研究存在諸多不足", "點出先行文獻的具體方法學限制", "系統性回顧報告總篇數時可留"],
+      ["華麗與過度宣稱", "採用先進演算法／運用前沿技術", "直接寫出具體模型與驗證指標名稱", "總論首句簡短概括（後句即展開）可留"],
+
+      /* 4. 句型與冗詞 (10) */
+      ["句型與冗詞", "進行分析／進行評估／進行探討", "分析／評估／探討（還原單動詞）", "「進行倫理審查」等固定搭配或音節平衡可留"],
+      ["句型與冗詞", "加以驗證／予以改善／做出貢獻", "驗證／改善／提供實證補充", "刪去虛化動詞可讓句子更緊湊"],
+      ["句型與冗詞", "被廣泛認為／被用來進行", "先前研究指出／本研究採用", "實驗操作步驟主詞無關時，被動語態很自然"],
+      ["句型與冗詞", "層疊「的」字長定語句（逾 40 字）", "拆成兩句短句，或改用動詞短語分段", "專有名詞固定譯法內的「的」不強拆"],
+      ["句型與冗詞", "此外／同時／值得一提的是／綜上所述", "靠主詞延續或因果事實自然銜接", "真正轉折處保留「然而」「相較之下」"],
+      ["句型與冗詞", "本節將深入探討以下三大面向／如前所述", "刪除播報員式導讀，直接進入實質論點", "大型計畫書跨節參照（詳見第 3 節）可留"],
+      ["句型與冗詞", "某種程度上可能或許有助於一定程度…", "保留單一附條件的保守詞（如在假設 X 下）", "學術避險以單一清楚為佳，避免疊詞"],
+      ["句型與冗詞", "顯著地／顯著提升（未附檢定值）", "較高／下降〔X%〕／呈現變化趨勢", "附 p 值或 95% CI 時務必保留「統計顯著」"],
+      ["句型與冗詞", "在…的背景下／扮演著不可或缺的角色", "鑑於…／調控或決定…", "減少英文直譯腔，中文動詞會更俐落"],
+      ["句型與冗詞", "濫用破折號 `——`／每句粗體／大綱冒號體", "改回逗號、括號與連貫學術段落", "表格標題、數學符號與公式標號格式照舊"],
+
+      /* 5. 在地與譯名習慣 (12) */
+      ["在地與譯名習慣", "數據庫", "資料庫", "引用原文機構名可保留"],
+      ["在地與譯名習慣", "算法", "演算法", "臺灣工程資訊界慣用「演算法」"],
+      ["在地與譯名習慣", "信息", "資訊／訊息", "臺灣慣用「資訊」（量子信息偶見並用）"],
+      ["在地與譯名習慣", "智能", "智慧（如人工智慧）", "臺灣官方計畫多用「智慧」"],
+      ["在地與譯名習慣", "優化", "最佳化／調整／改善", "工程界偶見並用，全案統一即可"],
+      ["在地與譯名習慣", "項目（指研究計畫）", "計畫／專案", "國科會稱「計畫」；表格「檢核項目」自然"],
+      ["在地與譯名習慣", "軟件／硬件", "軟體／硬體", "臺灣慣用「軟體／硬體」"],
+      ["在地與譯名習慣", "網絡", "網路（神經網路／社會網路）", "臺灣學界多慣用「網路」"],
+      ["在地與譯名習慣", "視頻／音頻", "影片／音訊", "臺灣慣用「影片／音訊」"],
+      ["在地與譯名習慣", "內存／帶寬／噪聲", "記憶體／頻寬／雜訊", "臺灣資訊與電機領域標準譯名"],
+      ["在地與譯名習慣", "置信區間／魯棒性", "信賴區間／穩健性（強健性）", "控制領域習慣沿用「魯棒控制」時可留"],
+      ["在地與譯名習慣", "反饋／開展／打通／通過…實現", "回饋／執行／整合／透過…達成", "改為臺灣慣用動詞可降低譯文違和感"],
+
+      /* 6. 語境辨識（勿誤改） (5) */
+      ["語境辨識（勿誤改）", "物理「質量（mass）」", "日常指好壞才改「品質」", "物理與化學「質量」絕對不可誤改為品質"],
+      ["語境辨識（勿誤改）", "方向「水平（horizontal）」", "日常指程度才改「水準」", "物理「水平面／水平分量」絕對不可誤改"],
+      ["語境辨識（勿誤改）", "分子生物「DNA 模板（template）」", "行政格式才改「範本」", "生醫「DNA 模板」絕對不可誤改為範本"],
+      ["語境辨識（勿誤改）", "法政「審查程序」", "行政口語才改「流程」", "法律與政策正式用語「審查程序」應保留"],
+      ["語境辨識（勿誤改）", "數學「證明」／生物「生態系」", "僅觀察研究與商業隱喻才建議調整", "數學定理必留「證明」；生態學必留「生態系」"]
+    ];
+
+    const EN_WORDS = [
+      ["Unfamiliar", "delve / delve into", "examine / analyze / investigate", "Plain verbs read more naturally in grants"],
+      ["Ornate", "underscore / bolster / garner", "confirm / strengthen / receive", "Occasional use is fine; avoid clustering"],
+      ["Ornate", "foster / spearhead", "support / lead / coordinate", "'Foster' fits mentorship/policy context"],
+      ["Ornate", "tapestry / nexus / realm", "structure / link / field", "Often feels overly ornate in technical grants"],
+      ["Ornate", "landscape (metaphor)", "context / setting / practice", "Keep 'energy landscape' / 'adaptive landscape'"],
+      ["Ornate", "interplay / testament", "interaction / evidence", "Use 'interaction' for statistical/bio effects"],
+      ["Unfamiliar", "utilize / leverage", "use / apply", "Keep 'high-leverage points' in stats"],
+      ["Ornate", "facilitate / showcase", "enable / show / evaluate", "Plain verbs improve clarity"],
+      ["Hollow", "robust (vague praise)", "reliable / stable / consistent", "Keep 'robust estimator' in statistics"],
+      ["Skill Rules", "yield / yielded", "provided / produced / showed / identified", "academic-writing-principles; keep 'wafer yield'"],
+      ["Skill Rules", "yet (as conjunction)", "however / or start a new sentence", "academic-writing-principles A1"],
+      ["Skill Rules", "likewise (medical prose)", "also / or omit", "academic-writing-principles A1"],
+      ["Skill Rules", "impact (epi/methods prose)", "influence / effect", "academic-writing-principles A1"],
+      ["Skill Rules", "not X / rather than / instead of", "Positive declarative phrasing", "Occasional contrast in grants is author's choice"],
+      ["Skill Rules", "whether / how / why (in Aims)", "Direct declarative aims ('To examine...')", "academic-writing-principles A2"],
+      ["Skill Rules", "Stacked modals ('might... may')", "Keep one cautious verb per sentence", "academic-writing-principles A1"],
+      ["Skill Rules", "Causal + associational verb mix", "Keep causal or associational wording consistent", "Never mix 'reduction' with 'was associated with'"],
+      ["Ornate", "prove / definitively confirm", "indicate / estimate / support", "Always keep 'prove' for math theorems"],
+      ["Ornate", "guarantee / revolutionize / eradicate", "reduce error below [X] / modify", "Keep grant ambition verifiable"],
+      ["Hollow", "crucial / pivotal / paramount", "State concrete failure cost or gap", "One emphatic adjective per section is fine"],
+      ["Hollow", "dramatically / vastly / modest / largely", "Give exact % or report wide CIs factually", "Keep numeric bounds (e.g., 2-fold)"],
+      ["Hollow", "significantly (unquantified)", "statistically significant (p < 0.05; 95% CI)", "Always keep when paired with stats"],
+      ["Skill Rules", "only / limited evidence (negative ring)", "State objectively what prior studies measured", "academic-writing-principles A1"],
+      ["Hollow", "In recent years / With rapid development", "Open directly with the empirical gap", "Dated trends ('From 2015 to 2024') are fine"],
+      ["Ornate", "accurate, scalable, and interpretable", "Pick attributes backed by distinct metrics", "Keep true 3-arm study designs"],
+      ["Hollow", "..., thereby paving the way for...", "Delete tail or state concrete next step", "Keep physical process participles"],
+      ["Unfamiliar", "Moreover, Furthermore, Additionally", "Link via repeated key terms across sentences", "Keep 'however' for real transitions"],
+      ["Ornate", "Em-dash (—) & informal colons", "Commas, parentheses, or short sentences (14–24w)", "Use colons for formal labels/definitions"],
+      ["Unfamiliar", "plays a vital / indispensable role", "regulates / is central to", "Direct verbs convey emphasis concisely"],
+      ["Unfamiliar", "according to the above-mentioned", "based on these findings / in our study", "'In our study,' clarifies your vs. prior work"],
+      ["Unfamiliar", "conduct an investigation of / deep dive", "investigate / assess / analyze", "Keep formal 'conduct an IRB review'"],
+      ["Preservation", "Equations, numbers, cite keys, passive steps", "Lock math/cites; active voice for decisions", "Never alter numbers or [PI TO SUPPLY]"]
+    ];
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const navStrip = document.getElementById("nav-strip");
+    const folio = document.getElementById("folio");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnMode = document.getElementById("btn-mode");
+    const btnMarks = document.getElementById("btn-marks");
+    const toast = document.getElementById("toast");
+
+    let currentIdx = 0;
+    let scrollMode = false;
+    let marksVisible = true;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    slides.forEach((s, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nav-pill" + (idx === 0 ? " current" : "");
+      b.textContent = s.dataset.label || String(idx + 1);
+      b.addEventListener("click", () => {
+        if (scrollMode) {
+          s.scrollIntoView({ behavior: "smooth", block: "start" });
+          setCurrent(idx, false);
+        } else {
+          setCurrent(idx, true);
+        }
+      });
+      navStrip.appendChild(b);
+    });
+
+    function setCurrent(idx, scrollTop) {
+      currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === currentIdx));
+      Array.from(navStrip.children).forEach((p, i) => p.classList.toggle("current", i === currentIdx));
+      folio.textContent = String(currentIdx + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      btnPrev.disabled = !scrollMode && currentIdx === 0;
+      btnNext.disabled = !scrollMode && currentIdx === slides.length - 1;
+      if (scrollTop && !scrollMode) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    btnPrev.addEventListener("click", () => setCurrent(currentIdx - 1, true));
+    btnNext.addEventListener("click", () => setCurrent(currentIdx + 1, true));
+
+    btnMode.addEventListener("click", () => {
+      scrollMode = !scrollMode;
+      document.body.classList.toggle("scroll-mode", scrollMode);
+      btnMode.classList.toggle("active", scrollMode);
+      btnMode.textContent = scrollMode ? "切回單頁簡報" : "全部展開檢視";
+      btnPrev.disabled = scrollMode ? true : currentIdx === 0;
+      btnNext.disabled = scrollMode ? true : currentIdx === slides.length - 1;
+    });
+
+    btnMarks.addEventListener("click", () => {
+      marksVisible = !marksVisible;
+      document.body.classList.toggle("hide-marks", !marksVisible);
+      btnMarks.classList.toggle("active", marksVisible);
+      btnMarks.textContent = marksVisible ? "隱藏用字標示" : "顯示用字標示";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (scrollMode) return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        setCurrent(currentIdx + 1, true);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setCurrent(currentIdx - 1, true);
+      }
+    });
+
+    /* Master Word Tables */
+    function initWordTable(data, filterContainerId, searchId, tbodyId, allLabel) {
+      const container = document.getElementById(filterContainerId);
+      const searchEl = document.getElementById(searchId);
+      const tbody = document.getElementById(tbodyId);
+      const cats = [allLabel, ...Array.from(new Set(data.map((r) => r[0])))];
+      let activeCat = allLabel;
+
+      function render() {
+        const q = (searchEl.value || "").trim().toLowerCase();
+        const rows = data.filter(([cat, ai, hu, ex]) => {
+          const catOk = activeCat === allLabel || cat === activeCat;
+          const qOk = !q || [cat, ai, hu, ex].some((s) => s.toLowerCase().includes(q));
+          return catOk && qOk;
+        });
+        tbody.innerHTML = rows.length
+          ? rows.map(([cat, ai, hu, ex]) =>
+              `<tr><td class="col-cat">${cat}</td><td class="col-ai">${ai}</td><td class="col-hu">${hu}</td><td class="col-ex">${ex}</td></tr>`
+            ).join("")
+          : `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:1.5rem;">無符合搜尋條件之詞彙</td></tr>`;
+      }
+
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          Array.from(container.children).forEach((c) => c.classList.toggle("active", c === btn));
+          render();
+        });
+        container.appendChild(btn);
+      });
+
+      searchEl.addEventListener("input", render);
+      render();
+    }
+
+    initWordTable(ZH_WORDS, "zh-filters", "zh-search", "zh-tbody", "全部 (56)");
+    initWordTable(EN_WORDS, "en-filters", "en-search", "en-tbody", "All (32)");
+
+    /* Dynamic Mode 2 Prompt Builder */
+    let pLang = "zh";
+    let pTrack = "report";
+
+    function buildPromptText() {
+      const badge = document.getElementById("prompt-badge");
+      const pre = document.getElementById("dynamic-prompt");
+      if (pLang === "zh") {
+        const trackBlock = pTrack === "tracked"
+          ? `\n4. **追蹤修訂版內文（Tracked Version）**：請在報告書最後，附上完整修訂內文，使用 ~~刪除原字~~ → **新增改字**（或可直接轉為 Word 追蹤修訂的逐句標記），讓我看見每一個更動且不改動原本研究意思。`
+          : `\n4. **不動原稿**：本次僅輸出健檢報告書與段落對照表，不須改寫全文內文。`;
+        badge.textContent = pTrack === "tracked"
+          ? "中文 · 方案 B（光譜 ＋ 雷達圖 ＋ 對照表 ＋ 追蹤修訂版）"
+          : "中文 · 方案 A（光譜 ＋ 雷達圖 ＋ 段落對照表，不動原稿）";
+        pre.textContent =
+`請先完整閱讀我上傳的壓縮檔規則（03–09 全部技能、規則與參考來源檔），再對我附上的國科會計畫書中文草稿進行「客觀語氣與用字健檢」。
+
+【審查立場】
+- AI 感不代表錯誤，寫計畫書允許適度修飾與抑揚頓挫；請以「參考衡量」立場提出建議，由我決定是否採用。
+- 絕不更動或編造任何數字、公式、引文或研究設計；若缺數據僅標註〔PI 補填〕。
+- 嚴守領域專名語境（物理質量／方向水平／DNA 模板／數學證明／社科賦能等先判語境）。
+
+【請輸出以下報告書結構】
+1. **三軸 AI 感主光譜（0–10 分）**：分別評估「1. 生僻（陌生詞／譯詞）」「2. 華麗（修飾排比強度）」「3. 空洞（套話鋪墊比例）」，並以文字光譜條視覺化標示落點。
+2. **六面向語氣雷達圖（0–10 分）**：評估「用字自然度、修辭節制度、資訊實質度、證據動詞對齊、句長節奏變化、在地與專名精準」六項分數，並輸出可視化 SVG 或 Mermaid 雷達圖與簡評。
+3. **段落 AI 感診斷與改寫對照表**：列出所有有 AI 感的段落，欄位包含「段落位置｜原句（標粗 AI 用字）｜對應三軸（生僻/華麗/空洞）｜較保守改寫選項｜優先度（高/中/視個人風格保留）」。${trackBlock}`;
+      } else {
+        const trackBlock = pTrack === "tracked"
+          ? `\n4. **Tracked Version**: Append a full tracked-changes draft using ~~deleted~~ → **inserted** markup (preserving all numbers, citations, equations, and original meaning) so I can review every word-level edit.`
+          : `\n4. **Report Only**: Do NOT rewrite the full manuscript; output only the diagnostic report and paragraph comparison table.`;
+        badge.textContent = pTrack === "tracked"
+          ? "English · Option B (Spectrum + Radar Chart + Table + Tracked Version)"
+          : "English · Option A (Spectrum + Radar Chart + Table, Report Only)";
+        pre.textContent =
+`Please read all uploaded reference files from nstc_ai_audit_kit.zip (files 03–09, including academic-writing-principles and all bundled reference skills) before auditing my attached English NSTC grant draft.
+
+[Audit Stance]
+- Objective calibration: LLM-like prose is not automatically wrong; moderate cadence and emphasis are acceptable in grant proposals. Present options rather than rigid bans.
+- Zero fabrication: never alter, drop, or invent any number, equation, result, or citation; flag missing support as [PI TO SUPPLY].
+- Protect domain terms: keep "robust estimator", "energy landscape", "wafer/reaction yield", "prove" (for math theorems), valid passive protocol steps, and "we".
+
+[Required Report Output]
+1. **3-Axis AI-Feel Spectrum (0–10)**: Score and visualize "1. Unfamiliar (uncommon LLM diction)", "2. Ornate (rhetorical inflation)", and "3. Hollow (vague filler)" with a clean spectrum bar.
+2. **6-Dimension Style Radar Chart (0–10)**: Score "Lexical Naturalness, Rhetorical Restraint, Substantive Density, Claim-Evidence Alignment, Sentence Cadence, Technical/Domain Precision" and render an SVG or Mermaid radar chart with brief interpretation.
+3. **Paragraph-Level Diagnostic & Revision Table**: Columns = "Location | Original Excerpt (bold flagged words) | 3-Axis Tag (Unfamiliar/Ornate/Hollow) | Conservative Option | Priority (High/Moderate/Style Choice)".${trackBlock}`;
+      }
+    }
+
+    document.querySelectorAll(".opt-lang").forEach((b) => {
+      b.addEventListener("click", () => {
+        pLang = b.dataset.lang;
+        document.querySelectorAll(".opt-lang").forEach((x) => x.classList.toggle("active", x === b));
+        buildPromptText();
+      });
+    });
+    document.querySelectorAll(".opt-track").forEach((b) => {
+      b.addEventListener("click", () => {
+        pTrack = b.dataset.track;
+        document.querySelectorAll(".opt-track").forEach((x) => x.classList.toggle("active", x === b));
+        buildPromptText();
+      });
+    });
+
+    document.getElementById("btn-copy-dynamic").addEventListener("click", () => {
+      const text = document.getElementById("dynamic-prompt").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast("已複製所選方案的審查指令"),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製所選方案的審查指令");
+      } catch (err) {
+        showToast("請手動選取並複製文字");
+      }
+      document.body.removeChild(ta);
+    }
+
+    buildPromptText();
+    setCurrent(0, false);
+  </script>
+</body>
+</html>
